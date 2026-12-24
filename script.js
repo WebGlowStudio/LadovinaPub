@@ -27,16 +27,16 @@
   });
 
   const questions = [
-    { q: "Koji sastojak pivu daje gorčinu i karakterističnu aromu?", a: ["Hmelj", "So", "Karamel šećer"], c: 0, fact: "Hmelj donosi gorčinu, miris i pomaže da se pivo duže očuva." },
-    { q: "Šta znači skraćenica IPA?", a: ["India Pale Ale", "Irish Pale Ale", "Imperial Porter Ale"], c: 0, fact: "India Pale Ale je svetlo, hmeljasto pivo koje se pročulo u 19. veku." },
+    { q: "Koji sastojak pivu daje gorčinu i karakterističnu aromu?", a: ["So", "Hmelj", "Karamel šećer"], c: 1, fact: "Hmelj donosi gorčinu, miris i pomaže da se pivo duže očuva." },
+    { q: "Šta znači skraćenica IPA?", a: ["Irish Pale Ale", "Imperial Porter Ale", "India Pale Ale"], c: 2, fact: "India Pale Ale je svetlo, hmeljasto pivo koje se pročulo u 19. veku." },
     { q: "Koji stil je tamno pivo sa notama kafe, čokolade i prženog slada?", a: ["Stout", "Pilsner", "Wheat beer"], c: 0, fact: "Stout se pravi od prženog slada, pa ima tamnu boju i pun ukus." },
-    { q: "Bavarski zakon o čistoći piva iz 1516. navodi vodu, ječam i…", a: ["Hmelj", "Kukuruz", "Med"], c: 0, fact: "Reinheitsgebot iz 1516. pominje vodu, ječam i hmelj. Kvasac je dodat kasnije, kad je njegova uloga postala jasna." },
-    { q: "Kvasac u pivu pretvara šećer iz slada u…", a: ["Alkohol i ugljen-dioksid", "Samo so", "Samo boju"], c: 0, fact: "Bez vrenja nema alkohola ni mehurića. Kvasac radi taj posao." },
+    { q: "Bavarski zakon o čistoći piva iz 1516. navodi vodu, ječam i…", a: ["Kukuruz", "Med", "Hmelj"], c: 2, fact: "Reinheitsgebot iz 1516. pominje vodu, ječam i hmelj. Kvasac je dodat kasnije, kad je njegova uloga postala jasna." },
+    { q: "Kvasac u pivu pretvara šećer iz slada u…", a: ["Samo so", "Alkohol i ugljen-dioksid", "Samo boju"], c: 1, fact: "Bez vrenja nema alkohola ni mehurića. Kvasac radi taj posao." },
     { q: "Lager piva se, u odnosu na ejlove, obično…", a: ["Vreju na nižoj temperaturi i duže odležavaju", "Peku u rerni", "Prave bez vode"], c: 0, fact: "Lager kvasac radi na hladnijem i pivo zatim odležava, pa je ukus čistiji." },
-    { q: "Na kojoj temperaturi se najčešće služi lager?", a: ["Oko 4–7 °C", "Oko 18–22 °C", "Iznad 40 °C"], c: 0, fact: "Lager voli hladnije služenje. Jači ejlovi se često služe malo topliji, da se oseti aroma." },
-    { q: "Od čega se pravi pšenično pivo, kao vajsbir?", a: ["Od pšenice, uz ječmeni slad", "Samo od pirinča", "Od grožđa"], c: 0, fact: "Pšenično pivo ima veći udeo pšeničnog slada, pa je često mutnije i osvežavajuće." },
+    { q: "Na kojoj temperaturi se najčešće služi lager?", a: ["Oko 18–22 °C", "Iznad 40 °C", "Oko 4–7 °C"], c: 2, fact: "Lager voli hladnije služenje. Jači ejlovi se često služe malo topliji, da se oseti aroma." },
+    { q: "Od čega se pravi pšenično pivo, kao vajsbir?", a: ["Samo od pirinča", "Od pšenice, uz ječmeni slad", "Od grožđa"], c: 1, fact: "Pšenično pivo ima veći udeo pšeničnog slada, pa je često mutnije i osvežavajuće." },
     { q: "Čemu služi pena na čaši piva?", a: ["Čuva aromu i usporava gubitak mehurića", "Samo je ukras bez uloge", "Hladi čašu spolja"], c: 0, fact: "Dobra pena zadržava miris hmelja i slada i štiti pivo od brzog izduvavanja." },
-    { q: "Koliko vrsta točenog piva ima Ladovina?", a: ["24", "8", "12"], c: 0, fact: "Ladovina na Banovom brdu nudi 24 vrste točenog piva, kraft i lager." }
+    { q: "Koliko vrsta točenog piva ima Ladovina?", a: ["8", "24", "12"], c: 1, fact: "Ladovina na Banovom brdu nudi 24 vrste točenog piva, kraft i lager." }
   ];
 
   let qi = 0, score = 0, locked = false;
