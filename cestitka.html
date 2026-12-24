@@ -9,28 +9,46 @@
 <link rel="stylesheet" href="style.css">
 <style>
   body.card-page{min-height:100vh;background:radial-gradient(circle at 50% 0%, #2c5340, #1C3429 55%, #14261e);color:#F8F1E4}
-  .card-shell{width:min(560px, calc(100% - 28px));margin:28px auto 40px;background:#173328;border:1px solid rgba(229,169,59,.55);padding:28px 22px 26px;text-align:center;position:relative;overflow:hidden}
-  .card-shell h1{font-family:var(--serif);font-size:clamp(2rem, 6vw, 3.1rem);line-height:1.05;margin:10px 0 6px;color:#FBF6EC}
-  .year{font-family:var(--serif);font-size:clamp(3rem, 10vw, 4.6rem);color:#E5A93B;margin:0;line-height:1}
-  .sub{color:#f0e2c8;margin:8px auto 16px;max-width:36ch}
-  .stage{position:relative;height:280px;margin:8px auto 8px;max-width:340px}
-  .glass{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:120px;height:168px;border:3px solid #F3D48A;border-top:0;border-radius:0 0 18px 18px;background:rgba(255,255,255,.06);overflow:hidden}
-  .beer{position:absolute;left:0;right:0;bottom:0;height:8%;background:linear-gradient(#E5A93B, #C88A1E);transition:height 1.1s ease}
-  .foam{position:absolute;left:0;right:0;height:16px;background:#F8F1E4;opacity:0;transition:opacity .4s}
-  .tap{position:absolute;left:50%;top:0;transform:translateX(-78%);width:86px;height:78px}
-  .stream{position:absolute;left:50%;top:62px;width:8px;height:0;transform:translateX(-8px);background:linear-gradient(#F6E7C4, #E5A93B);border-radius:4px;transition:height .35s ease}
-  .bubbles{position:absolute;inset:0;pointer-events:none}
-  .bubbles span{position:absolute;bottom:24px;width:7px;height:7px;border-radius:50%;background:rgba(255,244,214,.8);opacity:0}
-  .poured .beer{height:78%}
-  .poured .foam{opacity:1;bottom:78%}
-  .poured .stream{height:92px}
-  .poured .bubbles span{animation:rise 1.8s ease-in infinite}
-  @keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-120px);opacity:0}}
-  .toast-form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  .card-shell{width:min(560px, calc(100% - 28px));margin:24px auto 36px;background:#173328;border:1px solid rgba(229,169,59,.55);padding:26px 18px 24px;text-align:center;position:relative;overflow:hidden}
+  .card-shell h1{font-family:var(--serif);font-size:clamp(2rem, 6vw, 3rem);line-height:1.05;margin:8px 0 4px;color:#FBF6EC}
+  .year{font-family:var(--serif);font-size:clamp(2.8rem, 10vw, 4.4rem);color:#E5A93B;margin:0;line-height:1}
+  .sub{color:#f0e2c8;margin:8px auto 6px;max-width:36ch}
+  .stage{position:relative;height:250px;margin:4px auto 6px;max-width:360px}
+  .mug{position:absolute;bottom:18px;width:118px;height:168px;transform-origin:50% 80%}
+  .mug.left{left:42px}
+  .mug.right{right:42px}
+  .mug svg{width:100%;height:100%;display:block;overflow:visible}
+  .spark{position:absolute;left:50%;top:78px;width:10px;height:10px;margin-left:-5px;background:#F6E7C4;transform:rotate(45deg) scale(0);opacity:0;pointer-events:none}
+  .foam-bit{position:absolute;width:9px;height:9px;border-radius:50%;background:#FBF6EC;opacity:0;pointer-events:none}
+  .clink .mug.left{animation:clinkL .9s ease}
+  .clink .mug.right{animation:clinkR .9s ease}
+  .clink .spark{animation:spark .8s ease .28s}
+  .clink .foam-bit{animation:foam 1s ease .3s}
+  @keyframes clinkL{0%{transform:translateX(0) rotate(-8deg)}45%{transform:translateX(46px) rotate(12deg)}70%{transform:translateX(38px) rotate(8deg)}100%{transform:translateX(18px) rotate(4deg)}}
+  @keyframes clinkR{0%{transform:translateX(0) rotate(8deg)}45%{transform:translateX(-46px) rotate(-12deg)}70%{transform:translateX(-38px) rotate(-8deg)}100%{transform:translateX(-18px) rotate(-4deg)}}
+  @keyframes spark{0%{transform:rotate(45deg) scale(0);opacity:0}40%{transform:rotate(45deg) scale(1.8);opacity:1}100%{transform:rotate(45deg) scale(.4);opacity:0}}
+  @keyframes foam{0%{transform:translate(0,0) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(var(--dx), var(--dy)) scale(1);opacity:0}}
+  .toast-form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
   .toast-form input{flex:1 1 180px;min-width:0;border:1px solid #d7c39a;background:#FBF6EC;color:#1A1D1A;padding:11px 12px;font:inherit}
-  .toast-msg{min-height:3.2em;margin:14px 0 0;font-family:var(--serif);font-size:1.25rem;color:#F6E7C4}
-  .back{display:inline-block;margin-top:16px;color:#F3D48A}
-  .card-page .emblem{width:64px;height:64px}
+  .toast-msg{min-height:3em;margin:12px 0 0;font-family:var(--serif);font-size:1.22rem;color:#F6E7C4}
+  .voice{margin-top:16px;padding-top:14px;border-top:1px solid rgba(229,169,59,.35)}
+  .voice h2{font-family:var(--serif);font-size:1.25rem;margin:0 0 8px;color:#F6E7C4}
+  .voice-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .voice p{margin:8px 0 0;font-size:.88rem;color:#e4d6bc}
+  audio{width:min(100%, 320px);margin-top:10px}
+  .back{display:inline-block;margin-top:14px;color:#F3D48A}
+  .card-page .emblem{width:58px;height:58px}
+  @media (max-width:420px){
+    .mug{width:104px;height:150px}
+    .mug.left{left:28px}
+    .mug.right{right:28px}
+    .stage{height:230px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .clink .mug.left,.clink .mug.right,.clink .spark,.clink .foam-bit{animation:none}
+    .clink .mug.left{transform:translateX(18px) rotate(4deg)}
+    .clink .mug.right{transform:translateX(-18px) rotate(-4deg)}
+  }
 </style>
 </head>
 <body class="card-page">
@@ -47,52 +65,133 @@
     <p class="kicker" style="justify-content:center">Ladovina Pub · Banovo brdo</p>
     <h1>Srećna Nova godina</h1>
     <p class="year">2027.</p>
-    <p class="sub">Natoči čašu, napiši zdravicu i nazdravi sa nama.</p>
+    <p class="sub">Dve krigle nazdravljaju. Kucni ih i poželi srećnu godinu.</p>
+
     <div class="stage" id="stage" aria-hidden="true">
-      <svg class="tap" viewBox="0 0 86 78">
-        <rect x="8" y="28" width="46" height="12" rx="3" fill="#E5A93B"/>
-        <rect x="48" y="18" width="10" height="32" rx="3" fill="#C88A1E"/>
-        <path d="M53 50 v16" stroke="#F3D48A" stroke-width="5" stroke-linecap="round"/>
-        <rect x="18" y="8" width="16" height="24" rx="3" fill="#1C3429" stroke="#E5A93B"/>
-      </svg>
-      <div class="stream" id="stream"></div>
-      <div class="glass">
-        <div class="beer" id="beer"></div>
-        <div class="foam"></div>
+      <div class="mug left">
+        <svg viewBox="0 0 120 170">
+          <path d="M78 48c18 2 28 16 26 34-2 16-14 26-28 26" fill="none" stroke="#F3D48A" stroke-width="8" stroke-linecap="round"/>
+          <path d="M22 46h62v92a14 14 0 0 1-14 14H36a14 14 0 0 1-14-14z" fill="#E5A93B" stroke="#F3D48A" stroke-width="4"/>
+          <path d="M22 42c4-16 18-24 32-22 8-8 24-6 30 4 8 2 12 10 10 18H22z" fill="#FBF6EC"/>
+          <path d="M34 70v58M52 70v58M70 70v58" stroke="#C88A1E" stroke-width="3" opacity=".55"/>
+          <circle cx="40" cy="96" r="3" fill="#F8E7B0" opacity=".8"/>
+          <circle cx="58" cy="112" r="2.4" fill="#F8E7B0" opacity=".8"/>
+        </svg>
       </div>
-      <div class="bubbles" id="bubbles"></div>
+      <div class="mug right">
+        <svg viewBox="0 0 120 170">
+          <path d="M42 48C24 50 14 64 16 82c2 16 14 26 28 26" fill="none" stroke="#F3D48A" stroke-width="8" stroke-linecap="round"/>
+          <path d="M36 46h62v92a14 14 0 0 1-14 14H50a14 14 0 0 1-14-14z" fill="#E5A93B" stroke="#F3D48A" stroke-width="4"/>
+          <path d="M36 42c4-16 18-24 32-22 8-8 24-6 30 4 8 2 12 10 10 18H36z" fill="#FBF6EC"/>
+          <path d="M48 70v58M66 70v58M84 70v58" stroke="#C88A1E" stroke-width="3" opacity=".55"/>
+          <circle cx="56" cy="100" r="3" fill="#F8E7B0" opacity=".8"/>
+          <circle cx="74" cy="116" r="2.4" fill="#F8E7B0" opacity=".8"/>
+        </svg>
+      </div>
+      <span class="spark"></span>
+      <span class="foam-bit" style="left:48%;top:86px;--dx:-28px;--dy:-36px"></span>
+      <span class="foam-bit" style="left:52%;top:90px;--dx:30px;--dy:-32px"></span>
+      <span class="foam-bit" style="left:50%;top:96px;--dx:-16px;--dy:-48px"></span>
+      <span class="foam-bit" style="left:46%;top:92px;--dx:18px;--dy:-44px"></span>
+      <span class="foam-bit" style="left:54%;top:84px;--dx:8px;--dy:-52px"></span>
     </div>
-    <button type="button" class="btn btn-gold" id="pourBtn">Natoči i nazdravi</button>
+
+    <button type="button" class="btn btn-gold" id="clinkBtn">Nazdravi kriglama</button>
     <form class="toast-form" id="toastForm">
       <label class="skip" for="toastName">Ime za zdravicu</label>
       <input id="toastName" name="name" maxlength="32" placeholder="Upiši ime za zdravicu">
       <button class="btn btn-line" type="submit">Pošalji zdravicu</button>
     </form>
     <p class="toast-msg" id="toastMsg">Živeli, i neka 2027. bude puna dobrih večeri.</p>
+
+    <section class="voice" aria-labelledby="voiceTitle">
+      <h2 id="voiceTitle">Snimi ili zapevaj zdravicu</h2>
+      <div class="voice-actions">
+        <button type="button" class="btn btn-gold" id="recBtn">Snimi zdravicu</button>
+        <button type="button" class="btn btn-line" id="playBtn" disabled>Pusti zdravicu</button>
+      </div>
+      <audio id="playback" controls hidden></audio>
+      <p id="recStatus">Snimak ostaje samo u tvom pregledaču i nigde se ne šalje.</p>
+    </section>
     <a class="back" href="./">Nazad na sajt Ladovine</a>
   </main>
 <script>
   const card = document.getElementById("card");
-  const bubbles = document.getElementById("bubbles");
-  for (let i = 0; i < 12; i++) {
-    const s = document.createElement("span");
-    s.style.left = (38 + (i % 6) * 5) + "%";
-    s.style.animationDelay = (i * 0.14) + "s";
-    bubbles.appendChild(s);
+  const msg = document.getElementById("toastMsg");
+  function clink() {
+    card.classList.remove("clink");
+    void card.offsetWidth;
+    card.classList.add("clink");
   }
-  document.getElementById("pourBtn").addEventListener("click", () => {
-    card.classList.add("poured");
-    document.getElementById("pourBtn").textContent = "Čaša je natočena";
+  function toastText() {
     const name = document.getElementById("toastName").value.trim();
-    document.getElementById("toastMsg").textContent = name
+    msg.textContent = name
       ? "Srećna Nova 2027, " + name + "! Živeli iz Ladovine."
       : "Srećna Nova 2027! Živeli iz Ladovine.";
+  }
+  document.getElementById("clinkBtn").addEventListener("click", () => {
+    clink();
+    toastText();
+    document.getElementById("clinkBtn").textContent = "Živeli!";
   });
   document.getElementById("toastForm").addEventListener("submit", (e) => {
     e.preventDefault();
-    card.classList.add("poured");
-    const name = document.getElementById("toastName").value.trim() || "prijatelju";
-    document.getElementById("toastMsg").textContent = "Srećna Nova 2027, " + name + "! Živeli iz Ladovine.";
+    clink();
+    toastText();
+  });
+
+  const recBtn = document.getElementById("recBtn");
+  const playBtn = document.getElementById("playBtn");
+  const playback = document.getElementById("playback");
+  const recStatus = document.getElementById("recStatus");
+  let recorder = null, chunks = [], stream = null, recordedUrl = null, recording = false;
+
+  function stopTracks() {
+    if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
+  }
+  recBtn.addEventListener("click", async () => {
+    if (recording && recorder) {
+      recorder.stop();
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+      recStatus.textContent = "Snimanje nije dostupno u ovom pregledaču. Možeš da napišeš zdravicu iznad i nazdraviš kriglama.";
+      return;
+    }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      chunks = [];
+      recorder = new MediaRecorder(stream);
+      recorder.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+      recorder.onstop = () => {
+        recording = false;
+        recBtn.textContent = "Snimi zdravicu";
+        stopTracks();
+        const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+        if (recordedUrl) URL.revokeObjectURL(recordedUrl);
+        recordedUrl = URL.createObjectURL(blob);
+        playback.src = recordedUrl;
+        playback.hidden = false;
+        playBtn.disabled = false;
+        recStatus.textContent = "Zdravica je snimljena samo na ovom uređaju. Pusti je kad poželiš.";
+      };
+      recorder.start();
+      recording = true;
+      recBtn.textContent = "Zaustavi snimanje";
+      recStatus.textContent = "Snimanje je u toku. Reci ili zapevaj zdravicu, pa zaustavi.";
+      setTimeout(() => { if (recording && recorder && recorder.state === "recording") recorder.stop(); }, 12000);
+    } catch (err) {
+      stopTracks();
+      recording = false;
+      recBtn.textContent = "Snimi zdravicu";
+      recStatus.textContent = "Mikrofon nije dozvoljen. Napiši zdravicu iznad ili nazdravi kriglama — kartica radi i bez snimanja.";
+    }
+  });
+  playBtn.addEventListener("click", () => {
+    if (!playback.src) return;
+    playback.play().catch(() => {
+      recStatus.textContent = "Puštanje nije uspelo. Probaj ponovo ili napiši zdravicu.";
+    });
   });
 </script>
 </body>
